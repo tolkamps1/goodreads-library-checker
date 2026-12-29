@@ -57,14 +57,19 @@ def main() -> None:
 
     console.print(f"[bold]Fetching '{args.shelf}' shelf for user {args.user_id}...[/bold]")
     try:
-        books = fetch_tbr(args.user_id, shelf=args.shelf)
+        books, complete = fetch_tbr(args.user_id, shelf=args.shelf)
     except Exception as e:
         console.print(f"[red]Failed to fetch Goodreads shelf:[/red] {e}")
         sys.exit(1)
 
     if not books:
-        console.print("[yellow]No books found on shelf.[/yellow]")
+        console.print("[yellow]No books found on shelf.[/yellow] "
+                      "Check the shelf name and that your Goodreads profile is public.")
         sys.exit(0)
+
+    if not complete:
+        console.print("[yellow]Warning:[/yellow] Goodreads only exposes the newest and oldest "
+                      "100 books on a shelf; the ones in between are not checked.")
 
     console.print(f"Found [bold]{len(books)}[/bold] books. Checking VIRL catalog...\n")
     if args.digital:

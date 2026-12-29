@@ -167,6 +167,13 @@ class VIRLCatalog:
         if result:
             return result
 
+        # Middle initials can sink a keyword search ("Stephen W. Hawking")
+        author = re.sub(r"(?<=\s)[A-Z]\.\s+", "", book.author)
+        if author != book.author:
+            result = try_bibs(self._keyword_lookup(book.title, author))
+            if result:
+                return result
+
         return try_bibs(self._title_lookup(book.title))
 
     def check_digital(self, book: Book) -> list[DigitalResult]:

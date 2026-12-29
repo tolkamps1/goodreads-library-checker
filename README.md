@@ -4,8 +4,8 @@ Check your Goodreads TBR (to-read) shelf against the [Vancouver Island Regional 
 
 ## How it works
 
-1. Fetches your Goodreads `to-read` shelf via the public RSS feed
-2. Looks up each book in the VIRL catalog by ISBN (falling back to keyword and title search)
+1. Fetches your Goodreads `to-read` shelf via the public shelf widget (Goodreads retired its RSS feeds in October 2026)
+2. Looks up each book in the VIRL catalog by title and author
 3. Parses copy availability across all VIRL branches
 4. Displays a prioritized table: available at your preferred branch first, then checked-out copies with due dates, then available elsewhere
 
@@ -46,7 +46,7 @@ check-library --all
 check-library --shelf currently-reading
 ```
 
-Your Goodreads shelf must be **public** for the RSS feed to work. You can check this in Goodreads → Settings → Privacy.
+Your Goodreads shelf must be **public** for this to work. You can check this in Goodreads → Settings → Privacy.
 
 ## Requirements
 
@@ -55,6 +55,7 @@ Your Goodreads shelf must be **public** for the RSS feed to work. You can check 
 
 ## Notes
 
+- Shelves of up to about 200 books are read in full. On bigger shelves only the newest and oldest 100 are checked, and you get a warning
 - Only physical copies are checked by default
 - Add `--digital` flag to see eBooks/audiobooks via OverDrive/Libby
 - Availability is live at time of running; it won't auto-refresh
